@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% from "_macros.html" import csrf, field, textarea, select, src %}{% block title %}Field observation{% endblock %}
+{% block content %}
+<h1>Add a field observation</h1>
+<p class="lead">Seen a tree in the wild? Record it. The species and state you pick are checked against {{ src('pg', 'species · region') }}, then the observation is saved in {{ src('mongo', 'field_observations') }}, where fields such as girth and height are optional.</p>
+<form method="post" class="card formgrid" novalidate>
+  {{ csrf() }}
+  {{ select('species_id', 'Species', species, 'species_id', 'common_name', form, errors, selected=request.args.get('species_id', '')) }}
+  {{ select('region_id', 'State', regions, 'region_id', 'state_name', form, errors) }}
+  {{ field('observer', 'Your name', form, errors, attrs='maxlength="60" minlength="2"') }}
+  {{ field('date', 'Date seen', form, errors, type='date', attrs='max="' ~ today ~ '"') }}
+  {{ field('lat', 'Latitude (India: 6 to 38)', form, errors, type='number', attrs='step="any" min="6" max="38"') }}
+  {{ field('lon', 'Longitude (India: 68 to 98)', form, errors, type='number', attrs='step="any" min="68" max="98"') }}
+  {{ field('girth_m', 'Girth in metres (optional)', form, errors, type='number', required=False, attrs='step="any" min="0.01" max="30"') }}
+  {{ field('height_m', 'Height in metres (optional)', form, errors, type='number', required=False, attrs='step="any" min="0.1" max="120"') }}
+  {{ textarea('notes', 'Notes (optional, at most 500 characters)', form, errors) }}
+  <div class="field actions"><button class="btn">Save observation</button></div>
+</form>
+{% endblock %}

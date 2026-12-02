@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% from "_macros.html" import csrf, field %}{% block title %}Admin sign in{% endblock %}
+{% block content %}
+<h1>Administrator sign in</h1>
+<form method="post" class="card narrow" novalidate>
+  {{ csrf() }}
+  {{ field('email', 'E-mail', form, errors, type='email', attrs='maxlength="60" autocomplete="username"') }}
+  <div class="field{% if errors.get('password') %} has-error{% endif %}">
+    <label for="password">Password *</label>
+    <input id="password" name="password" type="password" maxlength="100" autocomplete="current-password" required>
+    {% if errors.get('password') %}<div class="err">{{ errors['password'] }}</div>{% endif %}
+  </div>
+  <div class="field actions"><button class="btn">Sign in</button></div>
+  <p class="muted">Five wrong attempts in 15 minutes pause sign-in for that e-mail.</p>
+</form>
+{% endblock %}

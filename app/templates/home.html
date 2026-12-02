@@ -1,0 +1,59 @@
+{% extends "base.html" %}{% from "_macros.html" import badge, src %}{% block title %}Home{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>Explore India's trees, region by region</h1>
+  <p>Search {{ n_species }} species by name, family, state, habitat and IUCN status. Pick a region on the map to see which trees are recorded there, compare species side by side and track what is threatened.</p>
+  <form action="{{ url_for('public.species_list') }}" method="get" class="searchbar">
+    <input name="q" type="search" maxlength="60" placeholder="Search a scientific, common or local name: Teak, Bevu, Vateria..." aria-label="Search species">
+    <button class="btn amber">Search</button>
+  </form>
+  <div class="chiprow">
+    <a href="{{ url_for('public.map_page') }}">Open the region map</a>
+    <a href="{{ url_for('public.species_list', state='Karnataka', habitat='Tropical Wet Evergreen Forest', status='EN') }}">Endangered trees of Karnataka's wet evergreen forest</a>
+    <a href="{{ url_for('public.species_list', endemic='yes') }}">Endemic species</a>
+    <a href="{{ url_for('public.species_list', status='CR') }}">Critically endangered</a>
+  </div>
+</section>
+
+<section class="tiles">
+  <div class="tile">{{ src('pg') }}<b>{{ n_species }}</b><span class="l">species</span></div>
+  <div class="tile">{{ src('pg') }}<b>{{ n_endemic }}</b><span class="l">endemic to India</span></div>
+  <div class="tile">{{ src('pg') }}<b>{{ n_threat }}</b><span class="l">threatened (CR, EN, VU)</span></div>
+  <div class="tile">{{ src('pg') }}<b>{{ n_states }}</b><span class="l">states and territories</span></div>
+</section>
+
+<h2>How this portal is built</h2>
+<section class="stack">
+  <div class="layer pg">
+    <h3>{{ src('pg') }}</h3>
+    <div class="num">{{ n_species }} species · {{ n_links }} state links</div>
+    <ul><li>11 normalized tables (3NF): species, families, IUCN status, habitats, states, local names, images, audit log</li>
+        <li>Joins, views, triggers, roles and a stored procedure</li></ul>
+  </div>
+  <div class="layer mongo">
+    <h3>{{ src('mongo') }}</h3>
+    <div class="num">{% if mongo_ok %}{{ mongo_counts.field_observations }} observations · {{ mongo_counts.seasonal_sightings }} sightings{% else %}not reachable{% endif %}</div>
+    <ul><li>Field observations with GPS, girth, height and free notes (fields vary)</li>
+        <li>Seasonal flowering and fruiting sightings; aggregation pipelines</li></ul>
+  </div>
+  <div class="layer flask">
+    <h3>{{ src('flask') }}</h3>
+    <div class="num">Python · Flask</div>
+    <ul><li>Merges both stores on each species page, validates every input three ways</li>
+        <li>Ranks trees for a region; draws the Leaflet map</li></ul>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Critically endangered and endangered {{ src('pg', 'species_overview') }}</h2>
+  <div class="grid">
+  {% for s in featured %}
+    <a class="spcard" href="{{ url_for('public.species_detail', sid=s.species_id) }}">
+      {% if s.photo %}<img class="spthumb" src="{{ s.photo }}" alt="" loading="lazy">{% endif %}
+      <h3><span>{{ s.common_name }}</span> {{ badge(s.iucn_code) }}</h3><em>{{ s.scientific_name }}</em>
+      <div class="meta"><span class="tag">{{ s.family_name }}</span>{% if s.is_endemic %}<span class="tag endemic">endemic</span>{% endif %}</div>
+    </a>
+  {% endfor %}
+  </div>
+</section>
+{% endblock %}

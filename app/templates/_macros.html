@@ -1,0 +1,47 @@
+{% macro csrf() %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endmacro %}
+
+{# small label showing which store the data on a page or card comes from #}
+{% macro src(db, detail='') %}{% set label = {'pg': 'PostgreSQL', 'mongo': 'MongoDB', 'both': 'PostgreSQL + MongoDB', 'flask': 'Flask'}[db] %}{% set tip = {'pg': 'Read from PostgreSQL (structured, relational data)', 'mongo': 'Read from MongoDB (flexible field data)', 'both': 'Merged from PostgreSQL and MongoDB', 'flask': 'Computed by the Flask application'}[db] %}<span class="src {{ db }}" title="{{ tip }}{% if detail %}: {{ detail }}{% endif %}"><i></i>{{ label }}{% if detail %}<small>{{ detail }}</small>{% endif %}</span>{% endmacro %}
+
+{% macro field(name, label, form, errors, type='text', required=True, attrs='', default='') %}
+<div class="field{% if errors.get(name) %} has-error{% endif %}">
+  <label for="{{ name }}">{{ label }}{% if required %} *{% endif %}</label>
+  <input id="{{ name }}" name="{{ name }}" type="{{ type }}" value="{{ form.get(name, default) if form else default }}" {{ attrs|safe }}{% if required %} required{% endif %}>
+  {% if errors.get(name) %}<div class="err">{{ errors[name] }}</div>{% endif %}
+</div>
+{% endmacro %}
+
+{% macro textarea(name, label, form, errors, required=False, maxlength=500, default='') %}
+<div class="field{% if errors.get(name) %} has-error{% endif %}">
+  <label for="{{ name }}">{{ label }}{% if required %} *{% endif %}</label>
+  <textarea id="{{ name }}" name="{{ name }}" rows="3" maxlength="{{ maxlength }}"{% if required %} required{% endif %}>{{ form.get(name, default) if form else default }}</textarea>
+  {% if errors.get(name) %}<div class="err">{{ errors[name] }}</div>{% endif %}
+</div>
+{% endmacro %}
+
+{# items: list of dict rows; vk = key of the value, lk = key of the label #}
+{% macro select(name, label, items, vk, lk, form, errors, selected='', required=True, blank='Choose...') %}
+<div class="field{% if errors.get(name) %} has-error{% endif %}">
+  <label for="{{ name }}">{{ label }}{% if required %} *{% endif %}</label>
+  {% set cur = (form.get(name) if form and form.get(name) is not none else selected)|string %}
+  <select id="{{ name }}" name="{{ name }}"{% if required %} required{% endif %}>
+    <option value="">{{ blank }}</option>
+    {% for it in items %}<option value="{{ it[vk] }}"{% if it[vk]|string == cur %} selected{% endif %}>{{ it[lk] }}</option>{% endfor %}
+  </select>
+  {% if errors.get(name) %}<div class="err">{{ errors[name] }}</div>{% endif %}
+</div>
+{% endmacro %}
+
+{% macro choice(name, label, options, form, errors, selected='', required=True) %}
+<div class="field{% if errors.get(name) %} has-error{% endif %}">
+  <label for="{{ name }}">{{ label }}{% if required %} *{% endif %}</label>
+  {% set cur = (form.get(name) if form and form.get(name) is not none else selected)|string %}
+  <select id="{{ name }}" name="{{ name }}"{% if required %} required{% endif %}>
+    <option value="">Choose...</option>
+    {% for o in options %}<option value="{{ o }}"{% if o == cur %} selected{% endif %}>{{ o }}</option>{% endfor %}
+  </select>
+  {% if errors.get(name) %}<div class="err">{{ errors[name] }}</div>{% endif %}
+</div>
+{% endmacro %}
+
+{% macro badge(code) %}<span class="badge st-{{ code }}" title="IUCN category">{{ code }}</span>{% endmacro %}

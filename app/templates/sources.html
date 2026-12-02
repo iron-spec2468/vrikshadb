@@ -1,0 +1,52 @@
+{% extends "base.html" %}{% from "_macros.html" import src %}{% block title %}Sources and method{% endblock %}
+{% block content %}
+<h1>Sources and method</h1>
+<p class="lead">VrikshaDB is a student project. This page says where its {{ total }} species and the other data come from, and how far each source can be trusted.</p>
+
+<section class="card">
+  <h2>Where the species come from {{ src('pg', 'species_provenance') }}</h2>
+  <p>Every species has a record of its source group and of the books to verify it with. <strong>The species lists were compiled from general knowledge of these floras and of the classical Ayurvedic tree groups. The books named below are the references to check the entries against; they are not a record of pages that were consulted.</strong> Names, families, states, habitats and heights should be verified before use in any report.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Source group</th><th>Species</th><th>What it covers</th><th>Verify with</th></tr></thead>
+    <tbody>{% for b in books %}<tr><td><strong>{{ b.group }}</strong></td><td>{{ b.n }}</td><td>{{ b.what }}</td><td>{{ b.books }}</td></tr>{% endfor %}</tbody>
+  </table></div>
+</section>
+
+<section class="card">
+  <h2>Ayurvedic groups</h2>
+  <ul>
+    <li><strong>Dashamoola</strong> (Brihat Panchamula): the five large-root trees Bilva, Agnimantha, Shyonaka, Patala and Gambhari. Source: Charaka and Sushruta Samhitas.</li>
+    <li><strong>Triphala</strong>: the fruits of Amalaki, Vibhitaki and Haritaki. Source: Charaka and Sushruta Samhitas.</li>
+    <li><strong>Panchavalkala</strong>: the barks of Nyagrodha, Udumbara, Ashvattha, Plaksha and Parisha. Source: Sushruta Samhita.</li>
+    <li><strong>Single drugs</strong>: widely used trees of the Ayurvedic materia medica (for example Arjuna, Ashoka, Nimba, Chandana, Lodhra).</li>
+  </ul>
+  <p class="notice">This is a student summary of widely cited lists, for learning about plant knowledge. It is not medical advice and was not checked against the Ayurvedic Pharmacopoeia of India or the original texts.</p>
+</section>
+
+<section class="card">
+  <h2>Other data</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Data</th><th>Source</th><th>Reliability</th></tr></thead>
+    <tbody>
+      <tr><td>IUCN conservation status</td><td>Looked up in the IUCN Red List through Wikidata (first) and GBIF (second). NE = nothing found.</td><td>Good, but may lag the current IUCN assessment. Verify on iucnredlist.org.</td></tr>
+      <tr><td>Photographs ({{ photos }} of {{ total }} species)</td><td>Wikimedia Commons via Wikipedia and Wikidata; only CC BY, CC BY-SA, CC0 and public-domain files. The photographer and licence are shown under each photo.</td><td>A species page's lead photo is usually the tree but may show a fruit, flower or bark.</td></tr>
+      <tr><td>Forest types and their rainfall and temperature ranges</td><td>Champion and Seth (1968) forest-type groups; rainfall classes and temperature classes rounded by the maintainers.</td><td>Approximate class values, not species-specific tolerances.</td></tr>
+      <tr><td>Plot elevation</td><td>Open-Meteo elevation API (Copernicus DEM), for the plot centre.</td><td>About 90 m resolution.</td></tr>
+      <tr><td>Plot rainfall and temperature</td><td>Open-Meteo archive (ERA5 reanalysis), average of 2018 to 2022, for the plot centre.</td><td>Regional, about 10 km grid; not a weather-station record.</td></tr>
+      <tr><td>State outlines</td><td>A public GitHub gist of Indian state boundaries, simplified.</td><td>For display only; not an authoritative boundary.</td></tr>
+      <tr><td>Base maps</td><td>Esri (default), OpenStreetMap contributors.</td><td>Free to view with attribution.</td></tr>
+      <tr><td>Field observations and sightings</td><td>Entered by contributors and visitors (MongoDB).</td><td>Sample records; not verified.</td></tr>
+      <tr><td>Plot-drawing idea and link format</td><td>The open-source project Replantio (MIT), github.com/gdavidss/replantio. No code or data used.</td><td>Credit only.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="card">
+  <h2>Known limits</h2>
+  <ul>
+    <li>The fit score ranks recorded presence, habitat elevation and regional climate. It has no soil, slope, frost, water or land-use model, so it is a shortlist for further checking, not a planting recommendation.</li>
+    <li>Distribution by state is the least verified part of the data. See the <a href="{{ url_for('quality.quality') }}">Data quality</a> page for the gaps.</li>
+    <li>The leaf-image identifier promised in the project synopsis is not built yet.</li>
+  </ul>
+</section>
+{% endblock %}

@@ -1,0 +1,80 @@
+{% extends "base.html" %}{% from "_macros.html" import src %}{% block title %}Region map{% endblock %}
+{% block bodyclass %}fullmap{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="{{ url_for('static', filename='map.js') }}" defer></script>
+{% endblock %}
+{% block content %}
+<div class="mapwrap">
+  <div class="mapcol">
+    <div class="toolbar">
+      <button type="button" class="btn small active" id="btn-click" title="Click a state to select it. Shift-click adds more states.">Click states</button>
+      <button type="button" class="btn small ghost" id="btn-draw" title="Click points to outline your plot. Double-click or click the first point to finish. One click gives a 1 km plot, two clicks a rectangle.">Draw a plot</button>
+      <button type="button" class="btn small ghost" id="btn-clear">Clear</button>
+      <label title="Click several states one after another"><input type="checkbox" id="multi"> Multi-select</label>
+      <span class="sep"></span>
+      <label>Shade by
+        <select id="metric">
+          <option value="species">Species recorded</option>
+          <option value="threatened">Threatened species</option>
+          <option value="endemic">Endemic records</option>
+        </select></label>
+      <label><input type="checkbox" id="show-obs" checked> Observations</label>
+      <span class="sep"></span>
+      <input class="grow" id="finder" list="names" placeholder="Where does a species grow? e.g. Teak, Bilva" autocomplete="off" aria-label="Find where a species grows">
+      <datalist id="names"></datalist>
+    </div>
+    <div id="map" role="application" aria-label="Map of India with species richness by state"></div>
+    <div class="mapbar" id="map-status">Loading...</div>
+  </div>
+
+  <aside class="panel" id="panel" aria-live="polite">
+    <div id="p-finder" hidden></div>
+
+    <div id="p-intro">
+      <h2>Pick a region or a plot</h2>
+      <p class="small">Two ways to choose where to look:</p>
+      <ul class="small">
+        <li><strong>Click a state</strong> (shift-click to add more).</li>
+        <li><strong>Draw a plot</strong> anywhere in India: click points around your land, then double-click. One click gives a 1 km plot, two clicks a rectangle. The outline is saved in the link as <code>#p=lat,lng;...</code>, so you can share it.</li>
+      </ul>
+      <p class="small">You then get the trees recorded there ranked by fit {{ src('pg') }}, with site elevation, Ayurvedic groups, filters and a CSV download, plus field observations inside your plot {{ src('mongo') }}.</p>
+      <p><a class="btn small amber" href="#p=12.9198,77.4955;12.9198,77.5047;12.9288,77.5047;12.9288,77.4955">Try an example plot (Bengaluru)</a></p>
+      <h3>Or start with a state</h3>
+      <div id="p-top"></div>
+    </div>
+
+    <div id="p-region" hidden>
+      <div id="p-head"></div>
+      <div id="p-plot"></div>
+      <div id="p-summary"></div>
+      <details open>
+        <summary>Filters</summary>
+        <div class="field"><label for="f-habitat">Habitat</label>
+          <select id="f-habitat"><option value="">Any habitat</option>
+            {% for h in lk.habitats %}<option>{{ h.habitat_type }}</option>{% endfor %}</select></div>
+        <div class="row2">
+          <div class="field"><label for="f-leaf">Leaf type</label>
+            <select id="f-leaf"><option value="">Any</option>{% for l in leaf_types %}<option>{{ l }}</option>{% endfor %}</select></div>
+          <div class="field"><label for="f-maxh">Max height (m)</label><input id="f-maxh" type="number" min="1" max="120" placeholder="any"></div>
+        </div>
+        <div class="field"><label for="f-use">Ayurvedic group</label>
+          <select id="f-use"><option value="">Any tree</option><option value="any">Any traditional use</option>
+            {% for u in formulations %}<option>{{ u }}</option>{% endfor %}</select></div>
+        <div class="field"><label>IUCN status</label>
+          <div class="checks" id="f-status">
+            {% for c in ['CR', 'EN', 'VU', 'NT', 'LC', 'DD', 'NE'] %}<label><input type="checkbox" value="{{ c }}"> {{ c }}</label>{% endfor %}
+          </div></div>
+        <div class="checks">
+          <label><input type="checkbox" id="f-native"> Native and endemic only</label>
+          <label><input type="checkbox" id="f-threatened"> Threatened only</label>
+          <label><input type="checkbox" id="f-endemic"> Endemic only</label>
+        </div>
+      </details>
+      <div id="p-results"></div>
+      <div id="p-mongo"></div>
+    </div>
+  </aside>
+</div>
+{% endblock %}

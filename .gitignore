@@ -1,0 +1,26 @@
+# secrets and local configuration
+.env
+*.env
+instance/
+config.local.py
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# ML data and models (too large for git)
+dataset/
+*.h5
+*.keras
+*.pt
+
+# uploads and local databases
+uploads/
+*.sqlite3
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/

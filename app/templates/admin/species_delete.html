@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% from "_macros.html" import csrf %}{% block title %}Delete species{% endblock %}
+{% block content %}
+<h1>Delete {{ sp.common_name }}?</h1>
+<section class="card narrow">
+  <p>You are about to delete <strong>{{ sp.common_name }}</strong> (<em>{{ sp.scientific_name }}</em>). This also removes
+     {{ names|length }} local name(s), {{ states|length }} distribution record(s), {{ habitats|length }} habitat link(s)
+     and {{ images|length }} image record(s). It cannot be undone, but the deletion is recorded in the audit log.</p>
+  <form method="post">{{ csrf() }}
+    <button class="btn danger">Yes, delete permanently</button>
+    <a class="btn ghost" href="{{ url_for('admin.species_edit', sid=sp.species_id) }}">Cancel</a>
+  </form>
+</section>
+{% endblock %}

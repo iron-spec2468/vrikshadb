@@ -1,0 +1,67 @@
+{% extends "base.html" %}{% from "_macros.html" import csrf, field, textarea, select, choice %}
+{% block title %}{{ 'Add species' if mode == 'new' else 'Edit ' ~ sp.common_name }}{% endblock %}
+{% block content %}
+{% set src = form if form else (sp or {}) %}
+<p><a href="{{ url_for('admin.species_admin') }}">&larr; All species</a></p>
+<h1>{{ 'Add a species' if mode == 'new' else 'Edit ' ~ sp.common_name }}</h1>
+<form method="post" class="card formgrid" novalidate>
+  {{ csrf() }}
+  {{ field('scientific_name', 'Scientific name (Genus species)', src, errors, attrs='maxlength="60" placeholder="Tectona grandis"') }}
+  {{ field('common_name', 'Common name', src, errors, attrs='maxlength="40" minlength="2"') }}
+  {{ field('max_height_m', 'Maximum height (m)', src, errors, type='number', attrs='step="0.1" min="0.1" max="120"') }}
+  {{ choice('leaf_type', 'Leaf type', leaf_types, src, errors) }}
+  {{ field('flowering_season', 'Flowering season (e.g. Jun-Sep)', src, errors, required=False, attrs='maxlength="25"') }}
+  {{ select('family_id', 'Plant family', lk.families, 'family_id', 'family_name', src, errors) }}
+  {{ select('status_id', 'IUCN conservation status', lk.statuses, 'status_id', 'category_name', src, errors) }}
+  {% set endemic_checked = (form.get('is_endemic') == 'on') if form else (sp and sp.is_endemic) %}
+  <div class="field"><label><input type="checkbox" name="is_endemic"{% if endemic_checked %} checked{% endif %}> Endemic to India</label></div>
+  {{ textarea('ecological_importance', 'Ecological importance (at most 500 characters)', src, errors) }}
+  <div class="field actions"><button class="btn">{{ 'Add species' if mode == 'new' else 'Save changes' }}</button></div>
+</form>
+
+{% if mode == 'edit' %}
+<section id="links">
+<h2>Linked records for {{ sp.common_name }}</h2>
+<div class="two">
+<div class="card"><h3>Where it grows</h3>
+  <table><thead><tr><th>State</th><th>Abundance</th><th>Nativity</th><th></th></tr></thead><tbody>
+  {% for s in states %}<tr><td>{{ s.state_name }}</td><td>{{ s.abundance }}</td><td>{{ s.nativity }}</td>
+    <td><form method="post" class="inline" action="{{ url_for('admin.del_distribution', sid=sp.species_id, rid=s.region_id) }}">{{ csrf() }}<button class="link">Remove</button></form></td></tr>
+  {% else %}<tr><td colspan="4" class="muted">None yet.</td></tr>{% endfor %}</tbody></table>
+  <form method="post" class="formgrid sub" action="{{ url_for('admin.add_distribution', sid=sp.species_id) }}">{{ csrf() }}
+    {{ select('region_id', 'State', lk.regions, 'region_id', 'state_name', {}, {}) }}
+    {{ choice('abundance', 'Abundance', abundance, {}, {}) }}
+    {{ choice('nativity', 'Nativity', nativity, {}, {}) }}
+    <div class="field actions"><button class="btn small">Add state</button></div></form>
+</div>
+<div class="card"><h3>Habitats</h3>
+  <ul>{% for h in habitats %}<li>{{ h.habitat_type }}
+    <form method="post" class="inline" action="{{ url_for('admin.del_habitat_link', sid=sp.species_id, hid=h.habitat_id) }}">{{ csrf() }}<button class="link">Remove</button></form></li>
+  {% else %}<li class="muted">None yet.</li>{% endfor %}</ul>
+  <form method="post" class="formgrid sub" action="{{ url_for('admin.add_habitat_link', sid=sp.species_id) }}">{{ csrf() }}
+    {{ select('habitat_id', 'Habitat', lk.habitats, 'habitat_id', 'habitat_type', {}, {}) }}
+    <div class="field actions"><button class="btn small">Link habitat</button></div></form>
+</div>
+<div class="card"><h3>Local names</h3>
+  <ul>{% for n in names %}<li>{{ n.local_name }} <small>({{ n.language }})</small>
+    <form method="post" class="inline" action="{{ url_for('admin.del_local_name', sid=sp.species_id) }}">{{ csrf() }}<input type="hidden" name="local_name" value="{{ n.local_name }}"><button class="link">Remove</button></form></li>
+  {% else %}<li class="muted">None yet.</li>{% endfor %}</ul>
+  <form method="post" class="formgrid sub" action="{{ url_for('admin.add_local_name', sid=sp.species_id) }}">{{ csrf() }}
+    {{ field('local_name', 'Local name', {}, {}, attrs='maxlength="40"') }}
+    {{ choice('language', 'Language', languages, {}, {}) }}
+    <div class="field actions"><button class="btn small">Add name</button></div></form>
+</div>
+<div class="card"><h3>Images</h3>
+  <ul>{% for i in images %}<li>#{{ i.image_no }} {{ i.plant_part }} <small class="muted">{{ i.image_url }}</small>
+    <form method="post" class="inline" action="{{ url_for('admin.del_image', sid=sp.species_id, no=i.image_no) }}">{{ csrf() }}<button class="link">Remove</button></form></li>
+  {% else %}<li class="muted">None yet.</li>{% endfor %}</ul>
+  <form method="post" enctype="multipart/form-data" class="formgrid sub" action="{{ url_for('admin.add_image', sid=sp.species_id) }}">{{ csrf() }}
+    <div class="field"><label for="photo">Photo (JPG or PNG, at most 5 MB) *</label><input id="photo" name="photo" type="file" accept="image/jpeg,image/png" required></div>
+    {{ choice('plant_part', 'Plant part', parts, {}, {}) }}
+    <div class="field actions"><button class="btn small">Upload image</button></div></form>
+</div>
+</div>
+<p><a class="btn danger ghost" href="{{ url_for('admin.species_delete', sid=sp.species_id) }}">Delete this species</a></p>
+</section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% from "_macros.html" import src %}{% block title %}Admin{% endblock %}
+{% block content %}
+<h1>Administration {{ src('pg', 'every change is logged by a trigger') }}</h1>
+<section class="tiles">
+  <div class="tile"><b>{{ counts.species }}</b><span>species</span></div>
+  <div class="tile"><b>{{ counts.plant_family }}</b><span>families</span></div>
+  <div class="tile"><b>{{ counts.habitat }}</b><span>habitats</span></div>
+  <div class="tile"><b>{{ counts.region }}</b><span>states</span></div>
+</section>
+<div class="two">
+<section class="card"><h2>Manage</h2><ul class="plain">
+  <li><a class="btn" href="{{ url_for('admin.species_admin') }}">Species</a> add, edit, delete, link states, habitats, names and images</li>
+  <li><a class="btn ghost" href="{{ url_for('admin.species_new') }}">Add a species</a></li>
+  <li><a class="btn ghost" href="{{ url_for('admin.reference') }}">Families, habitats and states</a></li>
+  <li><a class="btn ghost" href="{{ url_for('admin.audit') }}">Audit log</a> ({{ counts.audit_log }} entries)</li>
+</ul></section>
+<section class="card"><h2>Recent changes</h2>
+  <table><thead><tr><th>#</th><th>Table</th><th>Action</th><th>By</th><th>When</th></tr></thead><tbody>
+  {% for r in recent %}<tr><td>{{ r.log_id }}</td><td>{{ r.table_name }}</td><td>{{ r.action }}</td><td>{{ r.name or '-' }}</td><td>{{ r.changed_at.strftime('%Y-%m-%d %H:%M') }}</td></tr>{% endfor %}
+  </tbody></table></section></div>
+{% endblock %}

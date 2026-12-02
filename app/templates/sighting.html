@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% from "_macros.html" import csrf, field, select, choice, src %}{% block title %}Seasonal sighting{% endblock %}
+{% block content %}
+<h1>Record a seasonal sighting</h1>
+<p class="lead">Flowering, fruiting or cone events by month and place. Species and state are checked in {{ src('pg') }} and the sighting is saved in {{ src('mongo', 'seasonal_sightings') }}.</p>
+<form method="post" class="card formgrid" novalidate>
+  {{ csrf() }}
+  {{ select('species_id', 'Species', species, 'species_id', 'common_name', form, errors) }}
+  {{ select('region_id', 'State', regions, 'region_id', 'state_name', form, errors) }}
+  {{ field('year', 'Year', form, errors, type='number', attrs='min="1900" max="' ~ year ~ '"', default=year) }}
+  {{ choice('month', 'Month', months, form, errors) }}
+  {{ choice('phenophase', 'What was seen', phases, form, errors) }}
+  {{ choice('intensity', 'How much', intensities, form, errors) }}
+  <div class="field actions"><button class="btn">Save sighting</button></div>
+</form>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends "base.html" %}{% from "_macros.html" import badge, src %}{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h1>Biodiversity dashboard</h1>
+<p class="lead">Counts come from SQL aggregates over PostgreSQL; the monthly sightings chart comes from a MongoDB aggregation pipeline.</p>
+<section class="tiles">
+  <div class="tile">{{ src('pg') }}<b>{{ total }}</b><span class="l">species</span></div>
+  <div class="tile">{{ src('pg') }}<b>{{ endemic }}</b><span class="l">endemic</span></div>
+  <div class="tile">{{ src('pg') }}<b>{{ threatened }}</b><span class="l">threatened (CR, EN, VU)</span></div>
+  <div class="tile">{{ src('mongo') }}<b>{{ n_obs }}</b><span class="l">field observations</span></div>
+</section>
+<div class="two">
+<section class="card"><h2>Richest states {{ src('pg', 'region ⟕ species_distribution') }}</h2>
+  <table class="bars"><tbody>
+  {% for r in richness %}<tr><td>{{ r.state_name }}</td><td class="barcell"><progress value="{{ r.species }}" max="{{ max_rich }}"></progress></td>
+    <td>{{ r.species }}{% if r.endemic %} <small class="muted">({{ r.endemic }} endemic)</small>{% endif %}</td></tr>{% endfor %}
+  </tbody></table>
+  <p class="small muted">Top 12 of all states. Open the <a href="{{ url_for('public.map_page') }}">map</a> to see every state.</p></section>
+<section class="card"><h2>Species by IUCN category {{ src('pg', 'conservation_status') }}</h2>
+  <table class="bars"><tbody>
+  {% for r in by_status %}<tr><td>{{ badge(r.iucn_code) }} {{ r.category_name }}</td><td class="barcell"><progress value="{{ r.species }}" max="{{ max_status }}"></progress></td><td>{{ r.species }}</td></tr>{% endfor %}
+  </tbody></table>
+  <h3>States with most threatened species {{ src('pg', 'threatened_species_by_state') }}</h3>
+  <ol>{% for t in threat_states %}<li>{{ t.state_name }}: {{ t.threatened }}</li>{% endfor %}</ol>
+  <h3>Native versus endemic versus introduced records {{ src('pg') }}</h3>
+  <p>{% for n in nativity %}{{ n.nativity }}: <b>{{ n.n }}</b>{% if not loop.last %} · {% endif %}{% endfor %}</p>
+</section></div>
+<div class="two">
+<section class="card"><h2>Largest families {{ src('pg', 'plant_family') }}</h2>
+  <table class="bars"><tbody>
+  {% for r in top_families %}<tr><td>{{ r.family_name }}</td><td class="barcell"><progress value="{{ r.species }}" max="{{ max_family }}"></progress></td><td>{{ r.species }}</td></tr>{% endfor %}
+  </tbody></table></section>
+<section class="card"><h2>Sightings per month {{ src('mongo', 'aggregation pipeline') }}</h2>
+  {% if not mongo_ok %}<p class="flash error">The sightings database is not reachable right now.</p>{% endif %}
+  <table class="bars"><tbody>
+  {% for m, n in per_month %}<tr><td>{{ m }}</td><td class="barcell"><progress value="{{ n }}" max="{{ max_month }}"></progress></td><td>{{ n }}</td></tr>{% endfor %}
+  </tbody></table></section>
+</div>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% from "_macros.html" import src %}{% block title %}Audit log{% endblock %}
+{% block content %}
+<h1>Audit log {{ src('pg', 'audit_log, written by triggers') }}</h1>
+<form method="get" class="filters card">
+  <div class="field"><label for="table">Table</label><select id="table" name="table"><option value="">Any</option>
+    {% for t in tables %}<option{% if t == table %} selected{% endif %}>{{ t }}</option>{% endfor %}</select></div>
+  <div class="field"><label for="action">Action</label><select id="action" name="action"><option value="">Any</option>
+    {% for a in ['INSERT', 'UPDATE', 'DELETE'] %}<option{% if a == action %} selected{% endif %}>{{ a }}</option>{% endfor %}</select></div>
+  <div class="field actions"><button class="btn">Filter</button></div>
+</form>
+<p class="muted">Latest 200 entries. The log is written by database triggers and cannot be edited.</p>
+<div class="card"><table>
+  <thead><tr><th>#</th><th>Table</th><th>Action</th><th>Administrator</th><th>When</th></tr></thead><tbody>
+  {% for r in rows %}<tr><td>{{ r.log_id }}</td><td>{{ r.table_name }}</td><td>{{ r.action }}</td><td>{{ r.name or '-' }}</td><td>{{ r.changed_at.strftime('%Y-%m-%d %H:%M:%S') }}</td></tr>
+  {% else %}<tr><td colspan="5" class="muted">No entries.</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

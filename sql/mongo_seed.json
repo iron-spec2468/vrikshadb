@@ -1,0 +1,912 @@
+{
+ "field_observations": [
+  {
+   "_id": "OBS001",
+   "species_id": 1,
+   "region_id": 1,
+   "observer": "Ananya Rao",
+   "date": "2026-06-14",
+   "gps": [
+    12.4552,
+    75.942
+   ],
+   "girth_m": 2.1,
+   "height_m": 32,
+   "notes": "Mature tree near forest trail, flowering buds visible"
+  },
+  {
+   "_id": "OBS002",
+   "species_id": 2,
+   "region_id": 1,
+   "observer": "Vikram Hegde",
+   "date": "2026-06-18",
+   "gps": [
+    12.2958,
+    76.6394
+   ],
+   "girth_m": 0.65,
+   "height_m": 8,
+   "notes": "Young sandalwood on host plant, healthy"
+  },
+  {
+   "_id": "OBS003",
+   "species_id": 3,
+   "region_id": 4,
+   "observer": "Karthik Nair",
+   "date": "2026-07-02",
+   "gps": [
+    13.6288,
+    79.4192
+   ],
+   "girth_m": 0.8,
+   "height_m": 7,
+   "notes": "Patch of 5 trees in Seshachalam hills; signs of illegal felling"
+  },
+  {
+   "_id": "OBS004",
+   "species_id": 4,
+   "region_id": 15,
+   "observer": "Divya Joshi",
+   "date": "2026-04-11",
+   "gps": [
+    26.9124,
+    75.7873
+   ],
+   "girth_m": 1.7,
+   "height_m": 15,
+   "notes": "Roadside avenue tree, fruiting"
+  },
+  {
+   "_id": "OBS005",
+   "species_id": 7,
+   "region_id": 8,
+   "observer": "Aditya Reddy",
+   "date": "2026-03-22",
+   "gps": [
+    23.3441,
+    85.3096
+   ],
+   "girth_m": 1.9,
+   "height_m": 28,
+   "notes": "Dense sal stand, in flower"
+  },
+  {
+   "_id": "OBS006",
+   "species_id": 8,
+   "region_id": 2,
+   "observer": "Meera Iyer",
+   "date": "2026-02-09",
+   "gps": [
+    11.6854,
+    76.132
+   ],
+   "girth_m": 2.6,
+   "height_m": 35,
+   "notes": "Old individual in sacred grove; resin oozing"
+  },
+  {
+   "_id": "OBS007",
+   "species_id": 9,
+   "region_id": 2,
+   "observer": "Arjun Menon",
+   "date": "2026-02-27",
+   "gps": [
+    10.5276,
+    76.2144
+   ],
+   "girth_m": 2.8,
+   "height_m": 38,
+   "notes": "Emergent canopy tree, fruits on ground"
+  },
+  {
+   "_id": "OBS008",
+   "species_id": 12,
+   "region_id": 9,
+   "observer": "Sneha Patil",
+   "date": "2026-05-05",
+   "gps": [
+    21.9497,
+    88.8956
+   ],
+   "girth_m": 0.95,
+   "height_m": 14,
+   "notes": "Sundari with top-dying symptoms"
+  },
+  {
+   "_id": "OBS009",
+   "species_id": 13,
+   "region_id": 10,
+   "observer": "Siddharth Bhat",
+   "date": "2026-05-19",
+   "gps": [
+    26.7509,
+    94.2037
+   ],
+   "girth_m": 1.1,
+   "height_m": 20,
+   "notes": "Inoculated plantation tree, resin formation"
+  },
+  {
+   "_id": "OBS010",
+   "species_id": 14,
+   "region_id": 13,
+   "observer": "Rohan Deshpande",
+   "date": "2026-09-28",
+   "gps": [
+    31.1048,
+    77.1734
+   ],
+   "girth_m": 3.2,
+   "height_m": 45,
+   "notes": "Cones maturing; mixed deodar-oak forest"
+  },
+  {
+   "_id": "OBS011",
+   "species_id": 15,
+   "region_id": 12,
+   "observer": "Pooja Kamath",
+   "date": "2026-04-03",
+   "gps": [
+    30.4598,
+    79.5634
+   ],
+   "girth_m": 0.7,
+   "height_m": 9,
+   "notes": "Lopped branches observed, regeneration poor"
+  },
+  {
+   "_id": "OBS012",
+   "species_id": 16,
+   "region_id": 12,
+   "observer": "Kavya Shetty",
+   "date": "2026-03-08",
+   "gps": [
+    30.0869,
+    78.2676
+   ],
+   "girth_m": 1.2,
+   "height_m": 11,
+   "notes": "Full red bloom along ridge"
+  },
+  {
+   "_id": "OBS013",
+   "species_id": 17,
+   "region_id": 7,
+   "observer": "Nandini Gowda",
+   "date": "2026-08-16",
+   "gps": [
+    20.7046,
+    86.9049
+   ],
+   "girth_m": 0.85,
+   "height_m": 12,
+   "notes": "Stilt roots exposed at low tide"
+  },
+  {
+   "_id": "OBS014",
+   "species_id": 18,
+   "region_id": 16,
+   "observer": "Admin One",
+   "date": "2026-04-25",
+   "gps": [
+    23.242,
+    69.6669
+   ],
+   "girth_m": 0.35,
+   "height_m": 3,
+   "notes": "Shrubby tree, gum tapping wounds"
+  },
+  {
+   "_id": "OBS015",
+   "species_id": 19,
+   "region_id": 13,
+   "observer": "Admin Two",
+   "date": "2026-03-15",
+   "gps": [
+    32.219,
+    76.3234
+   ],
+   "girth_m": 1.6,
+   "height_m": 30,
+   "notes": "Resin blazes on lower trunk"
+  },
+  {
+   "_id": "OBS016",
+   "species_id": 20,
+   "region_id": 1,
+   "observer": "Ananya Rao",
+   "date": "2026-07-12",
+   "gps": [
+    12.9507,
+    77.5848
+   ],
+   "girth_m": 6.5,
+   "height_m": 24,
+   "notes": "Old banyan near the glasshouse, dense aerial roots"
+  },
+  {
+   "_id": "OBS017",
+   "species_id": 21,
+   "region_id": 21,
+   "observer": "Rohan Deshpande",
+   "date": "2026-03-18",
+   "gps": [
+    25.3176,
+    82.9739
+   ],
+   "girth_m": 3.2,
+   "height_m": 22,
+   "notes": "Temple peepal with ribbons tied around the trunk"
+  },
+  {
+   "_id": "OBS018",
+   "species_id": 29,
+   "region_id": 2,
+   "observer": "Meera Iyer",
+   "date": "2026-04-09",
+   "gps": [
+    9.9312,
+    76.2673
+   ],
+   "girth_m": 0.9,
+   "height_m": 18,
+   "notes": "Backwater coconut grove, many bunches"
+  },
+  {
+   "_id": "OBS019",
+   "species_id": 45,
+   "region_id": 1,
+   "observer": "Vikram Hegde",
+   "date": "2026-04-22",
+   "gps": [
+    12.2958,
+    76.6394
+   ],
+   "girth_m": 4.1,
+   "height_m": 20,
+   "notes": "Roadside avenue tamarind, fruiting"
+  },
+  {
+   "_id": "OBS020",
+   "species_id": 25,
+   "region_id": 6,
+   "observer": "Aditya Reddy",
+   "date": "2026-06-05",
+   "gps": [
+    23.1815,
+    79.9864
+   ],
+   "girth_m": 3.0,
+   "height_m": 26,
+   "notes": "Riverbank arjun with buttressed trunk"
+  },
+  {
+   "_id": "OBS021",
+   "species_id": 99,
+   "region_id": 9,
+   "observer": "Sneha Patil",
+   "date": "2026-02-14",
+   "gps": [
+    22.5726,
+    88.3639
+   ],
+   "girth_m": 3.4,
+   "height_m": 28,
+   "notes": "Full red bloom on a bare crown"
+  },
+  {
+   "_id": "OBS022",
+   "species_id": 132,
+   "region_id": 5,
+   "observer": "Kavya Shetty",
+   "date": "2026-05-20",
+   "gps": [
+    19.0415,
+    72.842
+   ],
+   "girth_m": 0.6,
+   "height_m": 7,
+   "notes": "Mangrove fringe in a creek, pneumatophores exposed"
+  },
+  {
+   "_id": "OBS023",
+   "species_id": 112,
+   "region_id": 12,
+   "observer": "Pooja Kamath",
+   "date": "2026-03-30",
+   "gps": [
+    29.3919,
+    79.4542
+   ],
+   "girth_m": 2.4,
+   "height_m": 22,
+   "notes": "Banj oak with lopped lower branches"
+  },
+  {
+   "_id": "OBS024",
+   "species_id": 119,
+   "region_id": 13,
+   "observer": "Rohan Deshpande",
+   "date": "2026-09-10",
+   "gps": [
+    31.1048,
+    77.1734
+   ],
+   "girth_m": 2.8,
+   "height_m": 38,
+   "notes": "Blue pine above Shimla, cones green"
+  },
+  {
+   "_id": "OBS025",
+   "species_id": 136,
+   "region_id": 10,
+   "observer": "Siddharth Bhat",
+   "date": "2026-05-27",
+   "gps": [
+    26.1445,
+    91.7362
+   ],
+   "girth_m": 1.6,
+   "height_m": 12,
+   "notes": "Large white flowers beside a pond"
+  },
+  {
+   "_id": "OBS026",
+   "species_id": 66,
+   "region_id": 2,
+   "observer": "Karthik Nair",
+   "date": "2026-02-18",
+   "gps": [
+    11.6854,
+    76.132
+   ],
+   "girth_m": 2.9,
+   "height_m": 34,
+   "notes": "Tall tree near a stream in evergreen forest"
+  },
+  {
+   "_id": "OBS027",
+   "species_id": 124,
+   "region_id": 17,
+   "observer": "Arjun Menon",
+   "date": "2026-03-04",
+   "gps": [
+    15.4909,
+    73.8278
+   ],
+   "girth_m": 1.1,
+   "height_m": 12,
+   "notes": "Kokum fruits ripening, red-purple"
+  },
+  {
+   "_id": "OBS028",
+   "species_id": 40,
+   "region_id": 19,
+   "observer": "Nandini Gowda",
+   "date": "2026-03-02",
+   "gps": [
+    21.2514,
+    81.6296
+   ],
+   "girth_m": 1.2,
+   "height_m": 12,
+   "notes": "Orange flowers on bare branches along a field"
+  },
+  {
+   "_id": "OBS029",
+   "species_id": 87,
+   "region_id": 8,
+   "observer": "Aditya Reddy",
+   "date": "2026-03-25",
+   "gps": [
+    23.3441,
+    85.3096
+   ],
+   "girth_m": 2.7,
+   "height_m": 18,
+   "notes": "Mahua flowers collected below the tree at dawn"
+  },
+  {
+   "_id": "OBS030",
+   "species_id": 49,
+   "region_id": 15,
+   "observer": "Divya Joshi",
+   "date": "2026-04-15",
+   "gps": [
+    26.2389,
+    73.0243
+   ],
+   "girth_m": 1.4,
+   "height_m": 9,
+   "notes": "Khejri in a farm field, lopped for fodder"
+  },
+  {
+   "_id": "OBS031",
+   "species_id": 33,
+   "region_id": 2,
+   "observer": "Meera Iyer",
+   "date": "2026-11-08",
+   "gps": [
+    8.5241,
+    76.9366
+   ],
+   "girth_m": 2.2,
+   "height_m": 28,
+   "notes": "Flowering, strong fragrance at night"
+  },
+  {
+   "_id": "OBS032",
+   "species_id": 38,
+   "region_id": 3,
+   "observer": "Vikram Hegde",
+   "date": "2026-05-12",
+   "gps": [
+    13.0827,
+    80.2707
+   ],
+   "girth_m": 2.0,
+   "height_m": 13,
+   "notes": "Avenue gulmohar in full orange bloom"
+  },
+  {
+   "_id": "OBS033",
+   "species_id": 110,
+   "region_id": 9,
+   "observer": "Sneha Patil",
+   "date": "2026-10-03",
+   "gps": [
+    22.9868,
+    88.4326
+   ],
+   "girth_m": 0.4,
+   "height_m": 6,
+   "notes": "Fallen orange-stalked flowers at the base at dawn"
+  },
+  {
+   "_id": "OBS034",
+   "species_id": 82,
+   "region_id": 7,
+   "observer": "Karthik Nair",
+   "date": "2026-06-17",
+   "gps": [
+    20.2961,
+    85.8245
+   ],
+   "girth_m": 1.3,
+   "height_m": 11,
+   "notes": "Bael near a temple, fruits green"
+  },
+  {
+   "_id": "OBS035",
+   "species_id": 92,
+   "region_id": 18,
+   "observer": "Kavya Shetty",
+   "date": "2026-12-01",
+   "gps": [
+    17.385,
+    78.4867
+   ],
+   "girth_m": 0.8,
+   "height_m": 9,
+   "notes": "Amla heavy with fruit"
+  },
+  {
+   "_id": "OBS036",
+   "species_id": 123,
+   "region_id": 30,
+   "observer": "Siddharth Bhat",
+   "date": "2026-01-21",
+   "gps": [
+    11.6234,
+    92.7265
+   ],
+   "girth_m": 1.0,
+   "height_m": 20,
+   "notes": "Windbreak line behind the beach"
+  },
+  {
+   "_id": "OBS037",
+   "species_id": 125,
+   "region_id": 26,
+   "observer": "Pooja Kamath",
+   "date": "2026-04-12",
+   "gps": [
+    23.8315,
+    91.2868
+   ],
+   "girth_m": 2.1,
+   "height_m": 25,
+   "notes": "Ironwood with fragrant white flowers"
+  },
+  {
+   "_id": "OBS038",
+   "species_id": 115,
+   "region_id": 13,
+   "observer": "Arjun Menon",
+   "date": "2026-07-02",
+   "gps": [
+    32.2396,
+    77.1887
+   ],
+   "girth_m": 0.9,
+   "height_m": 9,
+   "notes": "Birch stand near the treeline with peeling bark"
+  },
+  {
+   "_id": "OBS039",
+   "species_id": 133,
+   "region_id": 3,
+   "observer": "Divya Joshi",
+   "date": "2026-02-09",
+   "gps": [
+    10.7905,
+    78.7047
+   ],
+   "girth_m": 0.5,
+   "height_m": 7,
+   "notes": "Home-garden drumstick tree, pods ready"
+  }
+ ],
+ "seasonal_sightings": [
+  {
+   "_id": "SGT001",
+   "species_id": 1,
+   "region_id": 6,
+   "year": 2026,
+   "month": "Jul",
+   "phenophase": "Flowering",
+   "intensity": "Abundant"
+  },
+  {
+   "_id": "SGT002",
+   "species_id": 2,
+   "region_id": 1,
+   "year": 2026,
+   "month": "Apr",
+   "phenophase": "Flowering",
+   "intensity": "Sparse"
+  },
+  {
+   "_id": "SGT003",
+   "species_id": 4,
+   "region_id": 3,
+   "year": 2026,
+   "month": "Mar",
+   "phenophase": "Flowering",
+   "intensity": "Abundant"
+  },
+  {
+   "_id": "SGT004",
+   "species_id": 4,
+   "region_id": 3,
+   "year": 2026,
+   "month": "Jun",
+   "phenophase": "Fruiting",
+   "intensity": "Abundant"
+  },
+  {
+   "_id": "SGT005",
+   "species_id": 6,
+   "region_id": 2,
+   "year": 2026,
+   "month": "Mar",
+   "phenophase": "Flowering",
+   "intensity": "Moderate"
+  },
+  {
+   "_id": "SGT006",
+   "species_id": 7,
+   "region_id": 8,
+   "year": 2026,
+   "month": "Mar",
+   "phenophase": "Flowering",
+   "intensity": "Abundant"
+  },
+  {
+   "_id": "SGT007",
+   "species_id": 7,
+   "region_id": 8,
+   "year": 2026,
+   "month": "Jun",
+   "phenophase": "Fruiting",
+   "intensity": "Abundant"
+  },
+  {
+   "_id": "SGT008",
+   "species_id": 10,
+   "region_id": 5,
+   "year": 2026,
+   "month": "Feb",
+   "phenophase": "Flowering",
+   "intensity": "Abundant"
+  },
+  {
+   "_id": "SGT009",
+   "species_id": 10,
+   "region_id": 5,
+   "year": 2026,
+   "month": "May",
+   "phenophase": "Fruiting",
+   "intensity": "Abundant"
+  },
+  {
+   "_id": "SGT010",
+   "species_id": 11,
+   "region_id": 1,
+   "year": 2026,
+   "month": "Jun",
+   "phenophase": "Fruiting",
+   "intensity": "Moderate"
+  },
+  {
+   "_id": "SGT011",
+   "species_id": 14,
+   "region_id": 13,
+   "year": 2026,
+   "month": "Oct",
+   "phenophase": "Cone maturation",
+   "intensity": "Moderate"
+  },
+  {
+   "_id": "SGT012",
+   "species_id": 16,
+   "region_id": 12,
+   "year": 2026,
+   "month": "Mar",
+   "phenophase": "Flowering",
+   "intensity": "Abundant"
+  },
+  {
+   "_id": "SGT013",
+   "species_id": 16,
+   "region_id": 14,
+   "year": 2026,
+   "month": "Apr",
+   "phenophase": "Flowering",
+   "intensity": "Moderate"
+  },
+  {
+   "_id": "SGT014",
+   "species_id": 18,
+   "region_id": 15,
+   "year": 2026,
+   "month": "Apr",
+   "phenophase": "Flowering",
+   "intensity": "Sparse"
+  },
+  {
+   "_id": "SGT015",
+   "species_id": 19,
+   "region_id": 12,
+   "year": 2026,
+   "month": "Mar",
+   "phenophase": "Cone shedding",
+   "intensity": "Moderate"
+  },
+  {
+   "_id": "SGT016",
+   "species_id": 46,
+   "region_id": 2,
+   "year": 2026,
+   "month": "Apr",
+   "phenophase": "Flowering",
+   "intensity": "Abundant"
+  },
+  {
+   "_id": "SGT017",
+   "species_id": 99,
+   "region_id": 6,
+   "year": 2026,
+   "month": "Feb",
+   "phenophase": "Flowering",
+   "intensity": "Abundant"
+  },
+  {
+   "_id": "SGT018",
+   "species_id": 40,
+   "region_id": 19,
+   "year": 2026,
+   "month": "Mar",
+   "phenophase": "Flowering",
+   "intensity": "Abundant"
+  },
+  {
+   "_id": "SGT019",
+   "species_id": 38,
+   "region_id": 5,
+   "year": 2026,
+   "month": "May",
+   "phenophase": "Flowering",
+   "intensity": "Abundant"
+  },
+  {
+   "_id": "SGT020",
+   "species_id": 87,
+   "region_id": 8,
+   "year": 2026,
+   "month": "Mar",
+   "phenophase": "Flowering",
+   "intensity": "Abundant"
+  },
+  {
+   "_id": "SGT021",
+   "species_id": 45,
+   "region_id": 1,
+   "year": 2026,
+   "month": "Apr",
+   "phenophase": "Fruiting",
+   "intensity": "Moderate"
+  },
+  {
+   "_id": "SGT022",
+   "species_id": 92,
+   "region_id": 6,
+   "year": 2026,
+   "month": "Dec",
+   "phenophase": "Fruiting",
+   "intensity": "Abundant"
+  },
+  {
+   "_id": "SGT023",
+   "species_id": 82,
+   "region_id": 7,
+   "year": 2026,
+   "month": "Jun",
+   "phenophase": "Fruiting",
+   "intensity": "Moderate"
+  },
+  {
+   "_id": "SGT024",
+   "species_id": 118,
+   "region_id": 12,
+   "year": 2026,
+   "month": "Nov",
+   "phenophase": "Flowering",
+   "intensity": "Moderate"
+  },
+  {
+   "_id": "SGT025",
+   "species_id": 112,
+   "region_id": 12,
+   "year": 2026,
+   "month": "Mar",
+   "phenophase": "Flowering",
+   "intensity": "Moderate"
+  },
+  {
+   "_id": "SGT026",
+   "species_id": 115,
+   "region_id": 13,
+   "year": 2026,
+   "month": "Jun",
+   "phenophase": "Flowering",
+   "intensity": "Sparse"
+  },
+  {
+   "_id": "SGT027",
+   "species_id": 25,
+   "region_id": 6,
+   "year": 2026,
+   "month": "Jun",
+   "phenophase": "Flowering",
+   "intensity": "Moderate"
+  },
+  {
+   "_id": "SGT028",
+   "species_id": 72,
+   "region_id": 10,
+   "year": 2026,
+   "month": "May",
+   "phenophase": "Flowering",
+   "intensity": "Abundant"
+  },
+  {
+   "_id": "SGT029",
+   "species_id": 110,
+   "region_id": 9,
+   "year": 2026,
+   "month": "Oct",
+   "phenophase": "Flowering",
+   "intensity": "Abundant"
+  },
+  {
+   "_id": "SGT030",
+   "species_id": 39,
+   "region_id": 1,
+   "year": 2026,
+   "month": "Apr",
+   "phenophase": "Flowering",
+   "intensity": "Moderate"
+  },
+  {
+   "_id": "SGT031",
+   "species_id": 33,
+   "region_id": 2,
+   "year": 2026,
+   "month": "Nov",
+   "phenophase": "Flowering",
+   "intensity": "Moderate"
+  },
+  {
+   "_id": "SGT032",
+   "species_id": 106,
+   "region_id": 8,
+   "year": 2026,
+   "month": "Mar",
+   "phenophase": "New leaves",
+   "intensity": "Moderate"
+  },
+  {
+   "_id": "SGT033",
+   "species_id": 23,
+   "region_id": 2,
+   "year": 2026,
+   "month": "Mar",
+   "phenophase": "Fruiting",
+   "intensity": "Abundant"
+  },
+  {
+   "_id": "SGT034",
+   "species_id": 89,
+   "region_id": 3,
+   "year": 2026,
+   "month": "May",
+   "phenophase": "Flowering",
+   "intensity": "Moderate"
+  },
+  {
+   "_id": "SGT035",
+   "species_id": 104,
+   "region_id": 12,
+   "year": 2026,
+   "month": "Feb",
+   "phenophase": "Flowering",
+   "intensity": "Sparse"
+  },
+  {
+   "_id": "SGT036",
+   "species_id": 124,
+   "region_id": 17,
+   "year": 2026,
+   "month": "Mar",
+   "phenophase": "Fruiting",
+   "intensity": "Abundant"
+  },
+  {
+   "_id": "SGT037",
+   "species_id": 130,
+   "region_id": 10,
+   "year": 2026,
+   "month": "Jul",
+   "phenophase": "Flowering",
+   "intensity": "Moderate"
+  },
+  {
+   "_id": "SGT038",
+   "species_id": 26,
+   "region_id": 1,
+   "year": 2026,
+   "month": "May",
+   "phenophase": "Flowering",
+   "intensity": "Moderate"
+  },
+  {
+   "_id": "SGT039",
+   "species_id": 49,
+   "region_id": 15,
+   "year": 2026,
+   "month": "Apr",
+   "phenophase": "Flowering",
+   "intensity": "Sparse"
+  },
+  {
+   "_id": "SGT040",
+   "species_id": 37,
+   "region_id": 2,
+   "year": 2026,
+   "month": "Jan",
+   "phenophase": "Flowering",
+   "intensity": "Moderate"
+  }
+ ]
+}

@@ -1,0 +1,72 @@
+{% extends "base.html" %}{% from "_macros.html" import badge, src %}{% block title %}Data quality{% endblock %}
+{% block content %}
+<h1>Data quality {{ src('pg', 'species · species_provenance') }}</h1>
+<p class="lead">Where the database is complete and where it is not. Every gap listed here can be fixed by adding data; none of it is hidden. See <a href="{{ url_for('quality.sources') }}">Sources and method</a> for where each group of species came from.</p>
+
+<section class="tiles">
+  <div class="tile"><b>{{ total }}</b><span class="l">species</span></div>
+  <div class="tile"><b>{{ n_photo }}</b><span class="l">with an openly licensed photo ({{ (100 * n_photo / total)|round|int }}%)</span></div>
+  <div class="tile"><b>{{ ne|length }}</b><span class="l">no IUCN category found (NE)</span></div>
+  <div class="tile"><b>{{ dd|length }}</b><span class="l">data deficient (DD)</span></div>
+  <div class="tile">{{ src('mongo') }}<b>{{ not_seen|length }}</b><span class="l">never seen in the field</span></div>
+  <div class="tile"><b>{{ single_state|length }}</b><span class="l">recorded in only one state</span></div>
+</section>
+
+<section class="card">
+  <h2>By source group</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Source group</th><th>Species</th><th>With photo</th><th>No IUCN category (NE)</th></tr></thead>
+    <tbody>{% for g in groups %}<tr><td>{{ g.name }}</td><td>{{ g.n }}</td><td>{{ g.photos }}</td><td>{{ g.ne }}</td></tr>{% endfor %}</tbody>
+  </table></div>
+  <p class="small muted">IUCN category came from:
+    {% for k, n in iucn_sources.items() %}<strong>{{ k }}</strong> {{ n }}{% if not loop.last %} · {% endif %}{% endfor %}.
+    "Original sample" categories were typed in by the maintainers; the others were looked up in the IUCN Red List through Wikidata and GBIF.</p>
+</section>
+
+{% if differs %}
+<section class="card">
+  <h2>Original sample statuses that differ from the external lookup</h2>
+  <p class="small">The lookup (Wikidata / GBIF, which mirror the IUCN Red List) gives a different category for these manually entered species. They were left unchanged because the maintainers' reports use them. Check on iucnredlist.org.</p>
+  <div class="tablewrap"><table><thead><tr><th>Species</th><th>In the database</th><th>External lookup</th></tr></thead><tbody>
+  {% for r in differs %}<tr><td><a href="{{ url_for('public.species_detail', sid=r.species_id) }}">{{ r.common_name }}</a> <em>{{ r.scientific_name }}</em></td><td>{{ badge(r.iucn_code) }}</td><td>{{ r.external }}</td></tr>{% endfor %}
+  </tbody></table></div>
+</section>
+{% endif %}
+
+<section class="card">
+  <h2>No photograph ({{ no_photo|length }})</h2>
+  <p class="small">Photographs come from Wikimedia Commons and only openly licensed ones (CC BY, CC BY-SA, CC0, public domain) are used. These species have none, for the reason shown.</p>
+  <details><summary>Show the list</summary>
+  <div class="tablewrap"><table><thead><tr><th>Species</th><th>Family</th><th>Reason</th></tr></thead><tbody>
+  {% for r in no_photo %}<tr><td><a href="{{ url_for('public.species_detail', sid=r.species_id) }}">{{ r.common_name }}</a> <em>{{ r.scientific_name }}</em></td><td>{{ r.family_name }}</td><td>{{ r.reason }}</td></tr>{% endfor %}
+  </tbody></table></div></details>
+</section>
+
+<section class="card">
+  <h2>No IUCN category found, NE ({{ ne|length }})</h2>
+  <p class="small">NE here means "no category was found in the lookup", which is not the same as never assessed. Check each one on iucnredlist.org.</p>
+  <details><summary>Show the list</summary>
+  <p>{% for r in ne %}<a class="chip" href="{{ url_for('public.species_detail', sid=r.species_id) }}">{{ r.common_name }}</a>{% endfor %}</p></details>
+</section>
+
+<section class="card">
+  <h2>Data deficient, DD ({{ dd|length }})</h2>
+  <details><summary>Show the list</summary>
+  <p>{% for r in dd %}<a class="chip" href="{{ url_for('public.species_detail', sid=r.species_id) }}">{{ r.common_name }}</a>{% endfor %}</p></details>
+</section>
+
+<section class="card">
+  <h2>Never seen in the field {{ src('mongo', 'field_observations') }} ({{ not_seen|length }})</h2>
+  {% if not mongo_ok %}<p class="flash error">The observation database is not reachable right now, so this list is incomplete.</p>{% endif %}
+  <p class="small">No visitor or contributor has recorded these species yet. <a href="{{ url_for('public.observe') }}">Add an observation</a>.</p>
+  <details><summary>Show the list</summary>
+  <p>{% for r in not_seen %}<a class="chip" href="{{ url_for('public.species_detail', sid=r.species_id) }}">{{ r.common_name }}</a>{% endfor %}</p></details>
+</section>
+
+<section class="card">
+  <h2>Recorded in only one state ({{ single_state|length }})</h2>
+  <p class="small">Distribution is the least verified part of the data. A species listed here may well grow elsewhere.</p>
+  <details><summary>Show the list</summary>
+  <p>{% for r in single_state %}<a class="chip" href="{{ url_for('public.species_detail', sid=r.species_id) }}">{{ r.common_name }}</a>{% endfor %}</p></details>
+</section>
+{% endblock %}

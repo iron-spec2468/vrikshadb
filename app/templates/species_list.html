@@ -1,0 +1,63 @@
+{% extends "base.html" %}{% from "_macros.html" import badge, src %}{% block title %}Species{% endblock %}
+{% block content %}
+<div class="pagehead">
+  <div><h1>Species {{ src('pg', 'species_overview') }}</h1>
+  <p class="muted flush">{{ rows|length }} {{ 'species match your filters' if filtered else 'species in the database' }}.</p></div>
+  <div>
+    <span class="seg" aria-label="View">
+      <a class="{{ 'on' if view == 'cards' }}" href="{{ url_for('public.species_list', view='cards', sort=sort, **f) }}">Cards</a>
+      <a class="{{ 'on' if view == 'table' }}" href="{{ url_for('public.species_list', view='table', sort=sort, **f) }}">Table</a>
+    </span>
+  </div>
+</div>
+<form method="get" class="filters card">
+  <input type="hidden" name="view" value="{{ view }}">
+  <div class="field"><label for="q">Name</label><input id="q" name="q" type="search" maxlength="60" value="{{ f.q }}" placeholder="scientific, common or local name"></div>
+  <div class="field"><label for="family">Family</label><select id="family" name="family"><option value="">Any</option>
+    {% for x in lk.families %}<option{% if f.family == x.family_name %} selected{% endif %}>{{ x.family_name }}</option>{% endfor %}</select></div>
+  <div class="field"><label for="state">State</label><select id="state" name="state"><option value="">Any</option>
+    {% for x in lk.regions %}<option{% if f.state == x.state_name %} selected{% endif %}>{{ x.state_name }}</option>{% endfor %}</select></div>
+  <div class="field"><label for="habitat">Habitat</label><select id="habitat" name="habitat"><option value="">Any</option>
+    {% for x in lk.habitats %}<option{% if f.habitat == x.habitat_type %} selected{% endif %}>{{ x.habitat_type }}</option>{% endfor %}</select></div>
+  <div class="field"><label for="status">IUCN status</label><select id="status" name="status"><option value="">Any</option>
+    {% for x in lk.statuses %}<option value="{{ x.iucn_code }}"{% if f.status == x.iucn_code %} selected{% endif %}>{{ x.iucn_code }} · {{ x.category_name }}</option>{% endfor %}</select></div>
+  <div class="field"><label for="endemic">Endemic</label><select id="endemic" name="endemic"><option value="">Any</option>
+    <option value="yes"{% if f.endemic == 'yes' %} selected{% endif %}>Yes</option><option value="no"{% if f.endemic == 'no' %} selected{% endif %}>No</option></select></div>
+  <div class="field"><label for="leaf">Leaf type</label><select id="leaf" name="leaf"><option value="">Any</option>
+    {% for x in leaf_types %}<option{% if f.leaf == x %} selected{% endif %}>{{ x }}</option>{% endfor %}</select></div>
+  <div class="field"><label for="use">Ayurvedic group</label><select id="use" name="use"><option value="">Any</option>
+    <option value="any"{% if f.use == 'any' %} selected{% endif %}>Any traditional use</option>
+    {% for x in formulations %}<option{% if f.use == x %} selected{% endif %}>{{ x }}</option>{% endfor %}</select></div>
+  <div class="field"><label for="sort">Sort by</label><select id="sort" name="sort">
+    {% for k, label in [('name', 'Common name'), ('family', 'Family'), ('status', 'Most threatened first'), ('height', 'Tallest first')] %}<option value="{{ k }}"{% if sort == k %} selected{% endif %}>{{ label }}</option>{% endfor %}</select></div>
+  <div class="field actions"><button class="btn">Apply</button>{% if filtered %}<a class="btn ghost" href="{{ url_for('public.species_list', view=view) }}">Clear filters</a>{% endif %}</div>
+</form>
+
+{% if not rows %}
+  <div class="card muted">No species match these filters.</div>
+{% elif view == 'table' %}
+<div class="card tablewrap">
+<table>
+  <thead><tr><th>Common name</th><th>Scientific name</th><th>Family</th><th>Status</th><th>Endemic</th><th>Max height</th><th>Leaves</th></tr></thead>
+  <tbody>
+  {% for s in rows %}
+    <tr><td><a href="{{ url_for('public.species_detail', sid=s.species_id) }}">{{ s.common_name }}</a></td>
+        <td><em>{{ s.scientific_name }}</em></td><td>{{ s.family_name }}</td><td>{{ badge(s.iucn_code) }}</td>
+        <td>{{ 'Yes' if s.is_endemic else '' }}</td><td>{{ s.max_height_m }} m</td><td>{{ s.leaf_type }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}
+<div class="grid">
+  {% for s in rows %}
+  <a class="spcard" href="{{ url_for('public.species_detail', sid=s.species_id) }}">
+    {% if s.photo %}<img class="spthumb" src="{{ s.photo }}" alt="" loading="lazy">{% else %}<div class="spthumb none">no photo</div>{% endif %}
+    <h3><span>{{ s.common_name }}</span> {{ badge(s.iucn_code) }}</h3><em>{{ s.scientific_name }}</em>
+    <div class="meta"><span class="tag">{{ s.family_name }}</span>{% if s.is_endemic %}<span class="tag endemic">endemic</span>{% endif %}
+      <span class="tag">{{ s.max_height_m }} m</span><span class="tag">{{ s.leaf_type }}</span></div>
+  </a>
+  {% endfor %}
+</div>
+{% endif %}
+{% endblock %}

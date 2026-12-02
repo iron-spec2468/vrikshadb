@@ -1,0 +1,26 @@
+{% extends "base.html" %}{% from "_macros.html" import badge, src %}{% block title %}Compare{% endblock %}
+{% block content %}
+<h1>Compare species {{ src('pg', 'species_overview · distribution · habitat') }}</h1>
+<form method="get" class="filters card">
+  {% for n in range(3) %}
+  <div class="field"><label for="id{{ n }}">Species {{ n + 1 }}</label>
+    <select id="id{{ n }}" name="id"><option value="">None</option>
+    {% for c in choices %}<option value="{{ c.species_id }}"{% if ids|length > n and ids[n] == c.species_id %} selected{% endif %}>{{ c.common_name }}</option>{% endfor %}</select></div>
+  {% endfor %}
+  <div class="field actions"><button class="btn">Compare</button></div>
+</form>
+{% if cards|length >= 2 %}
+<div class="card tablewrap"><table class="cmp">
+  <thead><tr><th></th>{% for c in cards %}<th><a href="{{ url_for('public.species_detail', sid=c.species_id) }}">{{ c.common_name }}</a><br><em>{{ c.scientific_name }}</em></th>{% endfor %}</tr></thead>
+  <tbody>
+    <tr><th>Family</th>{% for c in cards %}<td>{{ c.family_name }} ({{ c.order_name }})</td>{% endfor %}</tr>
+    <tr><th>IUCN status</th>{% for c in cards %}<td>{{ badge(c.iucn_code) }} {{ c.category_name }}</td>{% endfor %}</tr>
+    <tr><th>Endemic</th>{% for c in cards %}<td>{{ 'Yes' if c.is_endemic else 'No' }}</td>{% endfor %}</tr>
+    <tr><th>Max height</th>{% for c in cards %}<td>{{ c.max_height_m }} m</td>{% endfor %}</tr>
+    <tr><th>Leaves</th>{% for c in cards %}<td>{{ c.leaf_type }}</td>{% endfor %}</tr>
+    <tr><th>Flowering</th>{% for c in cards %}<td>{{ c.flowering_season or '-' }}</td>{% endfor %}</tr>
+    <tr><th>States</th>{% for c in cards %}<td>{{ c.states|join(', ') or '-' }}</td>{% endfor %}</tr>
+    <tr><th>Habitats</th>{% for c in cards %}<td>{{ c.habitats|join('; ') or '-' }}</td>{% endfor %}</tr>
+  </tbody></table></div>
+{% else %}<p class="muted">Choose two or three species to see them side by side.</p>{% endif %}
+{% endblock %}

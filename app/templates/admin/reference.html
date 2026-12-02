@@ -1,0 +1,32 @@
+{% extends "base.html" %}{% from "_macros.html" import csrf, field, textarea, choice %}{% block title %}Reference data{% endblock %}
+{% block content %}
+<h1>Families, habitats and states</h1>
+<p class="muted">The nine IUCN conservation categories are fixed by the IUCN and cannot be edited here.</p>
+<div class="two">
+<section class="card"><h2>Plant families ({{ families|length }})</h2>
+  <ul class="cols">{% for f in families %}<li>{{ f.family_name }} <small class="muted">{{ f.order_name }}</small></li>{% endfor %}</ul>
+  <form method="post" action="{{ url_for('admin.family_new') }}" class="formgrid sub" novalidate>{{ csrf() }}
+    {{ field('family_name', 'Family name', form, errors, attrs='maxlength="40" placeholder="Moraceae"') }}
+    {{ field('order_name', 'Order', form, errors, attrs='maxlength="40" placeholder="Rosales"') }}
+    {{ textarea('description', 'Description (optional)', form, errors, maxlength=300) }}
+    <div class="field actions"><button class="btn small">Add family</button></div></form>
+</section>
+<section class="card"><h2>Habitats ({{ habitats|length }})</h2>
+  <ul>{% for h in habitats %}<li>{{ h.habitat_type }} <small class="muted">{{ h.elevation_range }}</small></li>{% endfor %}</ul>
+  <form method="post" action="{{ url_for('admin.habitat_new') }}" class="formgrid sub" novalidate>{{ csrf() }}
+    {{ field('habitat_type', 'Habitat type', form, errors, attrs='maxlength="50"') }}
+    {{ field('climate', 'Climate (optional)', form, errors, required=False, attrs='maxlength="40"') }}
+    {{ field('elev_min', 'Lowest elevation (m)', form, errors, type='number', attrs='min="0" max="8000"') }}
+    {{ field('elev_max', 'Highest elevation (m)', form, errors, type='number', attrs='min="0" max="8000"') }}
+    <div class="field actions"><button class="btn small">Add habitat</button></div></form>
+</section>
+</div>
+<section class="card"><h2>States ({{ regions|length }})</h2>
+  <ul class="cols">{% for r in regions %}<li>{{ r.state_name }} <small class="muted">{{ r.geographic_zone }} · {{ r.biogeographic_zone }}</small></li>{% endfor %}</ul>
+  <form method="post" action="{{ url_for('admin.region_new') }}" class="formgrid sub" novalidate>{{ csrf() }}
+    {{ field('state_name', 'State', form, errors, attrs='maxlength="30"') }}
+    {{ choice('geographic_zone', 'Geographic zone', zones, form, errors) }}
+    {{ field('biogeographic_zone', 'Biogeographic zone', form, errors, attrs='maxlength="25"') }}
+    <div class="field actions"><button class="btn small">Add state</button></div></form>
+</section>
+{% endblock %}

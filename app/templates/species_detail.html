@@ -1,0 +1,120 @@
+{% extends "base.html" %}{% from "_macros.html" import badge, src %}{% block title %}{{ sp.common_name }}{% endblock %}
+{% block content %}
+{% set sanskrit = names|selectattr('language', 'equalto', 'Sanskrit')|list %}
+<p class="small"><a href="{{ url_for('public.species_list') }}">&larr; All species</a></p>
+<section class="spechero{% if photo %} has-photo{% endif %}">
+  {% if photo %}
+  <figure class="sh-photo">
+    <img src="{{ photo.image_url }}" alt="{{ sp.common_name }} ({{ sp.scientific_name }})" loading="lazy">
+    <figcaption>Photo: {{ photo.credit }}{% if photo.source_url %} · <a href="{{ photo.source_url }}" rel="noopener noreferrer" target="_blank">source</a>{% endif %}</figcaption>
+  </figure>
+  {% endif %}
+  <div class="sh-main">
+    <div class="sh-top">{{ badge(sp.iucn_code) }} <span class="tag">{{ sp.family_name }}</span>
+      {% if sp.is_endemic %}<span class="tag endemic">endemic to India</span>{% endif %}
+      {% if uses %}<span class="tag ayur">Ayurveda</span>{% endif %}</div>
+    <h1>{{ sp.common_name }}</h1>
+    <p class="sci"><em>{{ sp.scientific_name }}</em>{% if sanskrit %} · Sanskrit: <strong>{{ sanskrit|map(attribute='local_name')|join(', ') }}</strong>{% endif %}</p>
+    <p class="sh-note">{{ sp.ecological_importance or 'No description recorded.' }}</p>
+    <p class="gap-top">
+      <a class="btn amber" href="{{ url_for('public.map_page') }}#species={{ sp.species_id }}">Show on the map</a>
+      <a class="btn ghost" href="{{ url_for('public.compare', id=sp.species_id) }}">Compare</a>
+      <a class="btn ghost" href="{{ url_for('public.observe', species_id=sp.species_id) }}">Add an observation</a></p>
+  </div>
+  <div class="sh-tiles">
+    <div><span>IUCN status</span><b>{{ sp.iucn_code }}</b><small>{{ sp.category_name }}</small></div>
+    <div><span>Max height</span><b>{{ sp.max_height_m }} m</b><small>{{ sp.leaf_type }}</small></div>
+    <div><span>Flowers</span><b>{{ sp.flowering_season or '-' }}</b><small>season</small></div>
+    <div><span>Grows in</span><b>{{ states|length }}</b><small>{{ 'state' if states|length == 1 else 'states' }}</small></div>
+    <div><span>Habitats</span><b>{{ habitats|length }}</b><small>forest types</small></div>
+    <div><span>Observations</span><b>{{ obs|length }}</b><small>in MongoDB</small></div>
+  </div>
+</section>
+<p class="srcline">{{ src('both', 'this page merges both stores') }}</p>
+
+<div class="two">
+  <section class="card">
+    <h2>Names {{ src('pg', 'species_local_name') }}</h2>
+    {% if names %}
+    <dl>
+      {% for lang in names|map(attribute='language')|unique %}
+      <dt>{{ lang }}</dt><dd>{% for n in names if n.language == lang %}{{ n.local_name }}{% if not loop.last %}, {% endif %}{% endfor %}</dd>
+      {% endfor %}
+    </dl>
+    {% else %}<p class="muted">No local names recorded.</p>{% endif %}
+  </section>
+  <section class="card">
+    <h2>Where it grows {{ src('pg', 'species_distribution · region') }}</h2>
+    <div class="tablewrap"><table><thead><tr><th>State</th><th>Abundance</th><th>Nativity</th></tr></thead><tbody>
+    {% for s in states %}<tr><td><a href="{{ url_for('public.map_page') }}#states={{ s.state_name|urlencode }}">{{ s.state_name }}</a> <small class="muted">{{ s.biogeographic_zone }}</small></td><td>{{ s.abundance }}</td><td>{{ s.nativity }}</td></tr>
+    {% else %}<tr><td colspan="3" class="muted">No distribution recorded.</td></tr>{% endfor %}</tbody></table></div>
+  </section>
+</div>
+
+{% if uses %}
+<section class="card ayurcard">
+  <h2>Traditional use in Ayurveda {{ src('pg', 'species_traditional_use') }}</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Group</th><th>Part used</th><th>Source</th><th>Note</th></tr></thead>
+    <tbody>{% for u in uses %}<tr><td><a href="{{ url_for('public.species_list', use=u.formulation) }}">{{ u.formulation }}</a></td><td>{{ u.part_used }}</td><td>{{ u.source_text }}</td><td>{{ u.note }}</td></tr>{% endfor %}</tbody>
+  </table></div>
+  <p class="notice">This records which classical Ayurvedic group or drug list a tree belongs to, for learning about plant knowledge. It is not medical advice. Verify against the Ayurvedic Pharmacopoeia of India and the original texts before citing.</p>
+</section>
+{% endif %}
+
+<section class="card">
+  <h2>Habitats {{ src('pg', 'species_habitat · habitat') }}</h2>
+  <div class="grid3">
+    {% for h in habitats %}<div class="minicard"><b>{{ h.habitat_type }}</b><span>{{ h.climate }}</span><span>Elevation {{ h.elevation_range }}</span></div>
+    {% else %}<p class="muted">None recorded.</p>{% endfor %}
+  </div>
+</section>
+
+{% set more_images = images|rejectattr('image_no', 'equalto', 10)|list %}
+{% if more_images %}
+<section class="card">
+  <h2>More images {{ src('pg', 'species_image') }}</h2>
+  <div class="imgs">
+  {% for i in more_images %}
+    <figure><img src="{{ i.image_url }}" alt="{{ sp.common_name }} {{ i.plant_part|lower }}"><figcaption>{{ i.plant_part }}</figcaption></figure>
+  {% endfor %}
+  </div>
+</section>
+{% elif not photo %}
+<section class="card">
+  <h2>Photograph {{ src('pg', 'species_image') }}</h2>
+  <p class="muted">No openly licensed photograph is available for this species yet (see <a href="{{ url_for('quality.quality') }}">Data quality</a>).</p>
+</section>
+{% endif %}
+
+<section class="card">
+  <h2>Field observations {{ src('mongo', 'field_observations') }}</h2>
+  {% if not mongo_ok %}<p class="flash error">The observation database is not reachable right now.</p>{% endif %}
+  <div class="tablewrap"><table><thead><tr><th>ID</th><th>Date</th><th>Observer</th><th>State</th><th>GPS</th><th>Girth</th><th>Height</th><th>Notes</th></tr></thead><tbody>
+  {% for o in obs %}<tr><td>{{ o._id }}</td><td>{{ o.date }}</td><td>{{ o.observer }}</td><td>{{ o.state }}</td>
+    <td>{{ o.gps[0] }}, {{ o.gps[1] }}</td><td>{{ o.girth_m if o.girth_m is defined else '' }}</td><td>{{ o.height_m if o.height_m is defined else '' }}</td><td>{{ o.notes }}</td></tr>
+  {% else %}<tr><td colspan="8" class="muted">No observations yet.</td></tr>{% endfor %}</tbody></table></div>
+  <h3>Seasonal sightings {{ src('mongo', 'seasonal_sightings') }}</h3>
+  <div class="tablewrap"><table><thead><tr><th>Year</th><th>Month</th><th>State</th><th>Phase</th><th>Intensity</th></tr></thead><tbody>
+  {% for g in sights %}<tr><td>{{ g.year }}</td><td>{{ g.month }}</td><td>{{ g.state }}</td><td>{{ g.phenophase }}</td><td>{{ g.intensity }}</td></tr>
+  {% else %}<tr><td colspan="5" class="muted">No sightings yet.</td></tr>{% endfor %}</tbody></table></div>
+  <p><a class="btn ghost" href="{{ url_for('public.sighting') }}">Record a sighting</a></p>
+</section>
+{% if prov %}
+<section class="card provcard">
+  <h2>Where this record comes from {{ src('pg', 'species_provenance') }}</h2>
+  <dl>
+    <dt>Source group</dt><dd>{{ prov.added_from }}</dd>
+    <dt>Verify with</dt><dd>{{ prov.reference }}</dd>
+    <dt>IUCN category from</dt><dd>{{ prov.iucn_source }}{% if prov.iucn_source == 'none found' %} (shown as NE){% endif %}</dd>
+  </dl>
+  <p class="small muted">The species lists were compiled from general knowledge of these floras; the books are references for checking the entry. See <a href="{{ url_for('quality.sources') }}">Sources and method</a>.</p>
+</section>
+{% endif %}
+{% if relatives %}
+<section class="card">
+  <h2>Other species in {{ sp.family_name }} {{ src('pg') }}</h2>
+  <p>{% for r in relatives %}<a class="chip" href="{{ url_for('public.species_detail', sid=r.species_id) }}">{{ r.common_name }}</a>{% endfor %}</p>
+</section>
+{% endif %}
+{% endblock %}

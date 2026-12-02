@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}Identify a tree{% endblock %}
+{% block content %}
+<h1>Identify a tree from a photo</h1>
+<section class="card narrow">
+  <p>This feature is planned but <strong>not available yet</strong>. It will use a neural network trained on leaf photographs and
+     show the three most likely species with a confidence score, each linked to its record in the database.</p>
+  <p>It needs a labelled leaf-image dataset for the species in the database, so it will start with a small set of well-photographed species.
+     Until then, use <a href="{{ url_for('public.species_list') }}">search and filters</a> to narrow down a tree by habitat, state and family.</p>
+</section>
+{% endblock %}
