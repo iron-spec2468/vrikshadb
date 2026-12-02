@@ -73,7 +73,6 @@ MongoDB holds `field_observations` and `seasonal_sightings`; each document carri
 - **IUCN categories** of added species were looked up in Wikidata and GBIF (`scripts/verify_iucn.py`); species with no result show **NE**. Please verify statuses on iucnredlist.org before citing them.
 - **Climate ranges** per forest type are approximate classes, not measurements.
 - **Map outlines** (`app/static/data/india_states.geojson`) come from a public GitHub gist (licence not stated); they are for display only and are not an authoritative boundary.
-- **Idea credit:** the plot-drawing workflow and link format follow the open-source project [Replantio](https://github.com/gdavidss/replantio) (MIT). No Replantio code or data is used.
 
 ## 🖥️ What the portal does
 
