@@ -14,6 +14,8 @@ Search 223 tree species, compare them, and **draw a plot on a map to get a ranke
 
 **Project link:** https://github.com/iron-spec2468/vrikshadb
 
+**Run locally:** after setup, start the portal with `python run.py` and open **http://127.0.0.1:5000** (also reachable as http://localhost:5000)
+
 </div>
 
 ---
